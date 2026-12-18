@@ -368,6 +368,7 @@ button { cursor: pointer; }
 .thought span.is-last { color: var(--ink); }
 .thought span.is-new { animation: thought-in var(--dur) var(--ease) both; }
 @keyframes thought-in { from { opacity: 0; filter: blur(3px); } }
+.thought .stress { font-weight: 600; }        /* the word to lean on */
 .thought[data-at="center"] { font-size: calc(var(--t-size) * 1.5); text-align: center; }
 
 /* ==========================================================================
@@ -426,6 +427,8 @@ body.is-focus .chrome { display: none !important; }
 .notes[hidden] { display: none; }
 .notes-label { margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8d8d8d; }
 .notes-moment { margin: 0 0 4px; font-weight: 600; }
+.notes-say { margin: 0 0 10px; padding: 10px 12px; border-radius: 8px; background: #262626; font: italic 17px/1.45 var(--thought-font); color: #fff; }
+.notes-say .stress { font-weight: 700; color: #ffd76a; }
 .notes-text { margin: 0; font-size: 15px; line-height: 1.5; color: #d6d6d6; }
 
 .toast {

@@ -31,6 +31,7 @@
               'text'   starts fresh (old thoughts go away)
               '+text'  adds to the current thought (older parts turn grey)
               '+\ntext' adds on a new line
+              *word*  marks the word to stress (bolder on screen, shown in notes)
        at     where a fresh thought goes: 'above' | 'below' | 'center'
        type   true: type the new value letter by letter
        shake  true: shake the box when this beat arrives
@@ -42,18 +43,18 @@
     { m: 1, set: { frame: true }, say: 'it’s a box.', at: 'below' },
     { m: 1, say: '+you type in it. things come out.' },
     { m: 1, set: { value: '', placeholder: 'Search' }, type: true, say: 'I’ve drawn hundreds of these.', at: 'above' },
-    { m: 1, say: '+how hard can it be?' },
+    { m: 1, say: '+how *hard* can it be?' },
 
     // 2. The magnifier
     { m: 2, set: { icon: 'left' }, say: 'first, a magnifier. obviously.', at: 'above' },
     { m: 2, set: { icon: 'right' }, say: '+left or right?' },
     { m: 2, set: { icon: 'left' }, zoom: { on: 'left', by: 3 }, say: 'on the left, it labels the field.', at: 'below' },
     { m: 2, set: { icon: 'right' }, zoom: { on: 'right', by: 3 }, say: 'on the right, it looks like a button.', at: 'below' },
-    { m: 2, say: '+in testing, people kept tapping it.' },
-    { m: 2, say: '+it did nothing. they tapped harder.' },
+    { m: 2, say: '+in testing, people kept *tapping* it.' },
+    { m: 2, say: '+it did *nothing*. they tapped *harder*.' },
     { m: 2, set: { icon: 'none', button: 'Search' }, zoom: { on: 'box', by: 1.5 }, say: 'fine. a real button?', at: 'above' },
     { m: 2, set: { button: 'Go' }, say: '+“go”? go where?' },
-    { m: 2, set: { button: 'Find' }, say: '+“find” sounds like I lost my keys.' },
+    { m: 2, set: { button: 'Find' }, say: '+“find” sounds like I lost my *keys*.' },
     { m: 2, set: { button: null, icon: 'left' }, say: 'no button. enter searches.', at: 'below' },
     { m: 2, say: '+the icon just says what this is.' },
 
@@ -62,30 +63,30 @@
     { m: 3, set: { radius: 'sm' }, say: '+a little round?' },
     { m: 3, set: { radius: 'pill' }, say: '+very round?' },
     { m: 3, set: { radius: 'md' }, zoom: { on: 'box', by: 1.5 }, say: 'the rest of the app uses 14px.', at: 'below' },
-    { m: 3, say: '+so, 14px. consistency beats my mood.' },
+    { m: 3, say: '+so, 14px. consistency beats my *mood*.' },
     { m: 3, set: { placeholder: 'Search transactions' }, say: 'the words inside.', at: 'above' },
-    { m: 3, set: { placeholder: 'What are you looking for today?' }, say: '+too friendly.' },
+    { m: 3, set: { placeholder: 'What are you looking for today?' }, say: '+too *friendly*.' },
     { m: 3, set: { placeholder: 'Merchant, amount or note' }, say: '+useful.' },
     { m: 3, set: { label: true }, say: 'placeholders vanish when you type.', at: 'below' },
     { m: 3, say: '+so it gets a real label too.' },
     { m: 3, set: { font: 'serif' }, say: 'the font.', at: 'below' },
     { m: 3, set: { font: 'mono' }, say: '+mono?' },
-    { m: 3, set: { font: 'comic' }, say: '+no.' },
+    { m: 3, set: { font: 'comic' }, say: '+*no*.' },
     { m: 3, set: { font: 'sans' }, say: '+the system one. it’s already on every phone.' },
     { m: 3, set: { shadow: 'big' }, say: 'a shadow?', at: 'below' },
     { m: 3, set: { shadow: 'outline' }, say: '+just a line?' },
-    { m: 3, set: { shadow: 'soft' }, say: '+a little of both. nobody will notice. good.' },
+    { m: 3, set: { shadow: 'soft' }, say: '+a little of both. *nobody* will notice. good.' },
 
     // 4. When to search
     { m: 4, set: { value: 'gr' }, type: true, say: 'when does it actually search?', at: 'above' },
     { m: 4, set: { value: 'grab' }, type: true, say: '+every keystroke?' },
     { m: 4, say: 'engineering: every keystroke is a request.', at: 'below' },
-    { m: 4, say: '+and every request costs money.' },
+    { m: 4, say: '+and every request costs *money*.' },
     { m: 4, say: '+\nalso, the API only goes back 90 days.' },
     { m: 4, say: 'on enter, then?', at: 'above' },
-    { m: 4, say: '+half our users never press enter.' },
+    { m: 4, say: '+half our users *never* press enter.' },
     { m: 4, set: { pop: 'results' }, say: 'deal: wait a beat after the typing stops.', at: 'above' },
-    { m: 4, say: '+nobody’s thrilled. that’s how you know it’s fair.' },
+    { m: 4, say: '+nobody’s thrilled. that’s how you know it’s *fair*.' },
 
     // 5. The list
     { m: 5, set: { value: 'pay' }, type: true, say: 'results, right under the box.', at: 'above' },
@@ -93,8 +94,8 @@
     { m: 5, set: { active: 0 }, say: '+arrows move. enter picks.' },
     { m: 5, set: { value: '', pop: 'recent', active: -1 }, say: 'an empty box? show recent searches.', at: 'above' },
     { m: 5, set: { pop: 'creepy' }, say: '+or… smart suggestions?' },
-    { m: 5, say: '+aiyo. too smart.', shake: true },
-    { m: 5, set: { pop: 'recent' }, say: 'with money, boring is trust.', at: 'above' },
+    { m: 5, say: '+aiyo. too *smart*.', shake: true },
+    { m: 5, set: { pop: 'recent' }, say: 'with money, *boring* is trust.', at: 'above' },
 
     // 6. Nothing found
     { m: 6, set: { value: 'grbe', pop: 'none' }, type: true, say: 'a typo.', at: 'above' },
@@ -103,7 +104,7 @@
     { m: 6, set: { pop: 'fuzzy' }, say: '+\nbest: just fix it. quietly.' },
     { m: 6, set: { value: 'dinner last friday', pop: 'empty' }, type: true, say: 'then the research came back.', at: 'above' },
     { m: 6, say: '+people don’t search merchants.' },
-    { m: 6, say: '+they search memories.' },
+    { m: 6, say: '+they search *memories*.' },
     { m: 6, say: 'for now: say so, and point somewhere.', at: 'above' },
 
     // 7. Everyone wants a spot
@@ -114,12 +115,12 @@
     { m: 7, set: { extras: ['promo', 'upgrade', 'legal', 'filters'] }, say: '+\npower users: filters. all of them.' },
     { m: 7, set: { extras: ['promo', 'upgrade', 'legal', 'filters', 'ai'], placeholder: 'Ask AI about your money' }, say: '+\nthe PM: can it be AI?' },
     { m: 7, shake: true, say: 'it’s not a search bar anymore.', at: 'above' },
-    { m: 7, say: '+it’s a hallway.' },
+    { m: 7, say: '+it’s a *hallway*.' },
     { m: 7, set: { extras: ['upgrade', 'legal', 'filters', 'ai'] }, say: 'one by one. the banner: to the home screen.', at: 'above' },
     { m: 7, set: { extras: ['legal', 'filters', 'ai'] }, say: '+\nupgrade: only when you hit the 90-day wall.' },
     { m: 7, set: { extras: ['legal', 'filter-btn', 'ai'] }, say: '+\nfilters: one button.' },
     { m: 7, set: { extras: ['legal', 'filter-btn', 'ai-row'], placeholder: 'Merchant, amount or note', value: 'dinner last friday', pop: 'results', active: -1 }, type: true, say: '+\nAI: one row, for the memory searches.' },
-    { m: 7, set: { value: '', pop: null }, say: '+\nlegal: still in a meeting.' },
+    { m: 7, set: { value: '', pop: null }, say: '+\nlegal: *still* in a meeting.' },
 
     // 8. A pocket
     { m: 8, set: { device: 'phone', extras: [] }, zoom: { on: 'box', by: 1 }, say: 'then it has to fit in a pocket.', at: 'above' },
@@ -129,7 +130,7 @@
 
     // 9. For everyone
     { m: 9, set: { device: 'desktop', keyboard: false, cancel: false, value: '', pop: null, focus: true, ring: true }, zoom: { on: 'left', by: 3 }, say: 'a focus ring, for people who use a keyboard.', at: 'above' },
-    { m: 9, say: '+not a bug. please don’t remove it.' },
+    { m: 9, say: '+not a bug. please don’t *remove* it.' },
     { m: 9, zoom: { on: 'box', by: 1.5 }, say: 'a screen reader hears “search transactions, combo box.”', at: 'below' },
     { m: 9, set: { kbd: true }, say: '+\npress slash, from anywhere, to jump in.' },
     { m: 9, set: { clear: true, value: 'grab' }, type: true, say: 'a clear button, only when there’s something to clear.', at: 'below' },
@@ -139,9 +140,9 @@
     { m: 10, replay: true, say: 'from a box…', at: 'above' },
     { m: 10, say: '+to this.' },
     { m: 10, say: 'finished.', at: 'below' },
-    { m: 10, say: '+right?' },
+    { m: 10, say: '+*right*?' },
     { m: 10, set: { value: 'more slides', pop: 'empty' }, type: true, say: null },
-    { m: 10, set: { end: true }, say: 'your turn. what would you change?', at: 'center' },
+    { m: 10, set: { end: true }, say: 'your turn. what would *you* change?', at: 'center' },
     { m: 10, say: '+\ntell me in the comments.' },
   ];
 
@@ -269,6 +270,15 @@
     m.textContent = text.slice(i, i + q.length);
     f.append(text.slice(0, i), m, text.slice(i + q.length));
     return f;
+  }
+
+  // 'a *word* here' → text with <b class="stress">word</b>, built from nodes
+  function stressed(node, text) {
+    text.split(/(\*[^*]+\*)/).forEach((part) => {
+      if (/^\*[^*]+\*$/.test(part)) node.append(el('b', 'stress', part.slice(1, -1)));
+      else if (part) node.append(part);
+    });
+    return node;
   }
 
   function el(tag, cls, text) {
@@ -417,7 +427,8 @@
         kids.length = i;
         if (it.br && i > 0) p.append(document.createElement('br'));
         else if (i > 0) p.append(' ');
-        const sp = el('span', animate ? 'is-new' : '', it.text);
+        const sp = el('span', animate ? 'is-new' : '');
+        stressed(sp, it.text);
         sp.dataset.text = it.text;
         p.append(sp);
         kids.push(sp);
@@ -499,6 +510,9 @@
     $('nextBtn').disabled = n === total;
     $('notesMoment').textContent = m + '. ' + MOMENTS[m - 1].title;
     $('notesText').textContent = MOMENTS[m - 1].note;
+    const say = BEATS[n - 1].say;
+    const line = say ? (Array.isArray(say) ? say : [say]).map((t) => t.replace(/^\+\n?/, '')).join(' ') : '(pause)';
+    stressed($('notesSay').replaceChildren() || $('notesSay'), line);
     menu.querySelectorAll('.menu-item').forEach((b, i) => {
       if (i === m - 1) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
