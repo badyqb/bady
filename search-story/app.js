@@ -10,16 +10,16 @@
      MOMENTS: the chapters. The note is your speaking cue (press N).
      ------------------------------------------------------------------------ */
   const MOMENTS = [
-    { title: 'A box', note: 'Open slow. Let the title type itself, then let the box appear around it. The joke is that it looks easy.' },
-    { title: 'The magnifier', note: 'One icon, three questions: which side, is it a button, what does the button say. End on the principle: the icon explains, Enter acts.' },
-    { title: 'Shape and words', note: 'Corners, copy, label, font, shadow. The point to land: pick from the system, not from your mood.' },
-    { title: 'When to search', note: 'This is where design meets engineering. Every keystroke costs the backend something, and Enter is invisible to most people. Waiting a beat solves both.' },
-    { title: 'The list', note: 'Results, highlighting, the keyboard. Then the creepy suggestions. In fintech, being clever about money feels like being watched.' },
-    { title: 'Nothing found', note: 'Typos and real dead ends are different problems. Fix the first quietly. Explain the second.' },
-    { title: 'Everyone wants a spot', note: 'The stakeholder pile-up. Do not mock them: each request is reasonable alone. The craft is finding each one a better home.' },
-    { title: 'A pocket', note: 'Same component, smaller world. The keyboard takes half the screen, and there is no Escape key.' },
-    { title: 'For everyone', note: 'Focus ring, a real label, combobox roles, a shortcut, a clear button. None of it is visible in a mockup, all of it is felt.' },
-    { title: 'Done?', note: 'Pause on the finished box. Replay from the start. Then the last joke: there are no more slides.' },
+    { title: 'A box', note: 'Open slow. Let the title type itself and the box draw around it. The joke is that it looks easy.' },
+    { title: 'The magnifier', note: 'One icon, three questions. DRAFT: “in testing, people kept tapping it” is a placeholder. Swap in a real usability finding of yours.' },
+    { title: 'Shape and words', note: 'Corners, copy, label, font, shadow. Land the principle: pick from the system, not from your mood.' },
+    { title: 'When to search', note: 'Design meets engineering. DRAFT: the cost per request, the 90-day API limit and “half our users never press enter” are placeholders. Use your real constraints. The 90-day limit comes back in moment 7.' },
+    { title: 'The list', note: 'Results, highlighting, the keyboard. Then the creepy suggestions. With money, clever feels like being watched.' },
+    { title: 'Nothing found', note: 'Typos and real dead ends are different problems. DRAFT: “people search memories, not merchants” is a placeholder research finding. Swap in yours. It sets up the AI row in moment 7.' },
+    { title: 'Everyone wants a spot', note: 'The pile-up. Don’t mock anyone: each request makes sense alone. The craft is giving each one a better home. Tell one real meeting story here.' },
+    { title: 'A pocket', note: 'Same component, smaller world. Half the screen is keyboard, one thumb, no Escape key.' },
+    { title: 'For everyone', note: 'Focus ring, a real label, combobox roles, a shortcut, a clear button. Invisible in a mockup, felt by everyone.' },
+    { title: 'Done?', note: 'Pause on the finished box. Replay the journey. Then ask viewers what they would change, and stop talking.' },
   ];
 
   /* ------------------------------------------------------------------------
@@ -40,21 +40,22 @@
     // 1. A box
     { m: 1, set: { value: 'the life of a search bar' }, zoom: { on: 'box', by: 1.7 }, type: true },
     { m: 1, set: { frame: true }, say: 'it’s a box.', at: 'below' },
-    { m: 1, say: '+a box where you look for things.' },
+    { m: 1, say: '+you type in it. things come out.' },
     { m: 1, set: { value: '', placeholder: 'Search' }, type: true, say: 'I’ve drawn hundreds of these.', at: 'above' },
     { m: 1, say: '+how hard can it be?' },
 
     // 2. The magnifier
-    { m: 2, set: { icon: 'left' }, say: 'first, an icon. obviously.', at: 'above' },
+    { m: 2, set: { icon: 'left' }, say: 'first, a magnifier. obviously.', at: 'above' },
     { m: 2, set: { icon: 'right' }, say: '+left or right?' },
     { m: 2, set: { icon: 'left' }, zoom: { on: 'left', by: 3 }, say: 'on the left, it labels the field.', at: 'below' },
     { m: 2, set: { icon: 'right' }, zoom: { on: 'right', by: 3 }, say: 'on the right, it looks like a button.', at: 'below' },
-    { m: 2, say: '+people will press it.' },
-    { m: 2, set: { icon: 'none', button: 'Search' }, zoom: { on: 'box', by: 1.5 }, say: 'so maybe a real button?', at: 'above' },
+    { m: 2, say: '+in testing, people kept tapping it.' },
+    { m: 2, say: '+it did nothing. they tapped harder.' },
+    { m: 2, set: { icon: 'none', button: 'Search' }, zoom: { on: 'box', by: 1.5 }, say: 'fine. a real button?', at: 'above' },
     { m: 2, set: { button: 'Go' }, say: '+“go”? go where?' },
-    { m: 2, set: { button: 'Find' }, say: '+“find” sounds like you lost something.' },
+    { m: 2, set: { button: 'Find' }, say: '+“find” sounds like I lost my keys.' },
     { m: 2, set: { button: null, icon: 'left' }, say: 'no button. enter searches.', at: 'below' },
-    { m: 2, say: '+the icon just explains what this is.' },
+    { m: 2, say: '+the icon just says what this is.' },
 
     // 3. Shape and words
     { m: 3, set: { radius: 'none' }, zoom: { on: 'left', by: 3.4 }, say: 'corners.', at: 'above' },
@@ -66,23 +67,25 @@
     { m: 3, set: { placeholder: 'What are you looking for today?' }, say: '+too friendly.' },
     { m: 3, set: { placeholder: 'Merchant, amount or note' }, say: '+useful.' },
     { m: 3, set: { label: true }, say: 'placeholders vanish when you type.', at: 'below' },
-    { m: 3, say: '+so it needs a real label too.' },
+    { m: 3, say: '+so it gets a real label too.' },
     { m: 3, set: { font: 'serif' }, say: 'the font.', at: 'below' },
     { m: 3, set: { font: 'mono' }, say: '+mono?' },
     { m: 3, set: { font: 'comic' }, say: '+no.' },
     { m: 3, set: { font: 'sans' }, say: '+the system one. it’s already on every phone.' },
     { m: 3, set: { shadow: 'big' }, say: 'a shadow?', at: 'below' },
     { m: 3, set: { shadow: 'outline' }, say: '+just a line?' },
-    { m: 3, set: { shadow: 'soft' }, say: '+a whisper of both.' },
+    { m: 3, set: { shadow: 'soft' }, say: '+a little of both. nobody will notice. good.' },
 
     // 4. When to search
     { m: 4, set: { value: 'gr' }, type: true, say: 'when does it actually search?', at: 'above' },
-    { m: 4, set: { value: 'grab' }, type: true, say: '+on every keystroke?' },
-    { m: 4, say: 'the backend team: please, no.', at: 'below' },
+    { m: 4, set: { value: 'grab' }, type: true, say: '+every keystroke?' },
+    { m: 4, say: 'engineering: every keystroke is a request.', at: 'below' },
+    { m: 4, say: '+and every request costs money.' },
+    { m: 4, say: '+\nalso, the API only goes back 90 days.' },
     { m: 4, say: 'on enter, then?', at: 'above' },
-    { m: 4, say: '+nobody knows to press enter.' },
-    { m: 4, set: { pop: 'results' }, say: 'wait a beat after the typing stops.', at: 'above' },
-    { m: 4, say: '+then search. everyone wins.' },
+    { m: 4, say: '+half our users never press enter.' },
+    { m: 4, set: { pop: 'results' }, say: 'deal: wait a beat after the typing stops.', at: 'above' },
+    { m: 4, say: '+nobody’s thrilled. that’s how you know it’s fair.' },
 
     // 5. The list
     { m: 5, set: { value: 'pay' }, type: true, say: 'results, right under the box.', at: 'above' },
@@ -90,16 +93,18 @@
     { m: 5, set: { active: 0 }, say: '+arrows move. enter picks.' },
     { m: 5, set: { value: '', pop: 'recent', active: -1 }, say: 'an empty box? show recent searches.', at: 'above' },
     { m: 5, set: { pop: 'creepy' }, say: '+or… smart suggestions?' },
-    { m: 5, say: '+too smart.', shake: true },
+    { m: 5, say: '+aiyo. too smart.', shake: true },
     { m: 5, set: { pop: 'recent' }, say: 'with money, boring is trust.', at: 'above' },
 
     // 6. Nothing found
     { m: 6, set: { value: 'grbe', pop: 'none' }, type: true, say: 'a typo.', at: 'above' },
     { m: 6, say: '+“no results.” a dead end.' },
     { m: 6, set: { pop: 'didyoumean' }, say: '+“did you mean grab?” better.' },
-    { m: 6, set: { pop: 'fuzzy' }, say: '+\nbest: just fix it, quietly.' },
-    { m: 6, set: { value: 'crypto', pop: 'empty' }, type: true, say: 'and when there’s really nothing,', at: 'above' },
-    { m: 6, say: '+say so, and point somewhere.' },
+    { m: 6, set: { pop: 'fuzzy' }, say: '+\nbest: just fix it. quietly.' },
+    { m: 6, set: { value: 'dinner last friday', pop: 'empty' }, type: true, say: 'then the research came back.', at: 'above' },
+    { m: 6, say: '+people don’t search merchants.' },
+    { m: 6, say: '+they search memories.' },
+    { m: 6, say: 'for now: say so, and point somewhere.', at: 'above' },
 
     // 7. Everyone wants a spot
     { m: 7, set: { value: '', pop: null }, zoom: { on: 'box', by: 1.6 }, say: 'then the meetings started.', at: 'above' },
@@ -110,17 +115,17 @@
     { m: 7, set: { extras: ['promo', 'upgrade', 'legal', 'filters', 'ai'], placeholder: 'Ask AI about your money' }, say: '+\nthe PM: can it be AI?' },
     { m: 7, shake: true, say: 'it’s not a search bar anymore.', at: 'above' },
     { m: 7, say: '+it’s a hallway.' },
-    { m: 7, set: { extras: ['upgrade', 'legal', 'filters', 'ai'] }, say: 'so, one by one. the banner: to the home screen.', at: 'above' },
-    { m: 7, set: { extras: ['legal', 'filters', 'ai'] }, say: '+\nupgrade: when you hit the 90-day limit. not before.' },
+    { m: 7, set: { extras: ['upgrade', 'legal', 'filters', 'ai'] }, say: 'one by one. the banner: to the home screen.', at: 'above' },
+    { m: 7, set: { extras: ['legal', 'filters', 'ai'] }, say: '+\nupgrade: only when you hit the 90-day wall.' },
     { m: 7, set: { extras: ['legal', 'filter-btn', 'ai'] }, say: '+\nfilters: one button.' },
-    { m: 7, set: { extras: ['legal', 'filter-btn', 'ai-row'], placeholder: 'Merchant, amount or note', value: 'grab', pop: 'results', active: -1 }, type: true, say: '+\nAI: one row, for when search isn’t enough.' },
+    { m: 7, set: { extras: ['legal', 'filter-btn', 'ai-row'], placeholder: 'Merchant, amount or note', value: 'dinner last friday', pop: 'results', active: -1 }, type: true, say: '+\nAI: one row, for the memory searches.' },
     { m: 7, set: { value: '', pop: null }, say: '+\nlegal: still in a meeting.' },
 
     // 8. A pocket
     { m: 8, set: { device: 'phone', extras: [] }, zoom: { on: 'box', by: 1 }, say: 'then it has to fit in a pocket.', at: 'above' },
     { m: 8, set: { keyboard: true }, say: '+and the keyboard eats half of it.' },
-    { m: 8, set: { cancel: true }, say: 'there’s no escape key. so: cancel.', at: 'above' },
-    { m: 8, set: { value: 'pay', pop: 'results' }, type: true, say: '+\nfewer details per row. thumbs are big.' },
+    { m: 8, set: { cancel: true }, say: 'no escape key. so: cancel.', at: 'above' },
+    { m: 8, set: { value: 'kopi', pop: 'results' }, type: true, say: '+\none thumb, on a packed MRT.' },
 
     // 9. For everyone
     { m: 9, set: { device: 'desktop', keyboard: false, cancel: false, value: '', pop: null, focus: true, ring: true }, zoom: { on: 'left', by: 3 }, say: 'a focus ring, for people who use a keyboard.', at: 'above' },
@@ -136,11 +141,12 @@
     { m: 10, say: 'finished.', at: 'below' },
     { m: 10, say: '+right?' },
     { m: 10, set: { value: 'more slides', pop: 'empty' }, type: true, say: null },
-    { m: 10, set: { end: true }, say: 'thanks for watching.', at: 'center' },
+    { m: 10, set: { end: true }, say: 'your turn. what would you change?', at: 'center' },
+    { m: 10, say: '+\ntell me in the comments.' },
   ];
 
   /* Beats replayed (fast) at the end, from the bare box to the finished one */
-  const REPLAY = [2, 6, 11, 14, 16, 18, 19, 23, 24, 26, 29, 30, 32, 73, 74];
+  const REPLAY = [2, 6, 12, 15, 17, 19, 20, 24, 25, 27, 30, 31, 33, 78, 79];
 
   /* The component before beat 1 */
   const INITIAL = {
@@ -373,7 +379,7 @@
       py = vh * 0.5;
     } else {
       const c = contentRect(s);
-      const room = s.device === 'phone' ? 150 : 240;   // space kept for thoughts above and below
+      const room = s.device === 'phone' ? 200 : 240;   // space kept for thoughts above and below
       k = Math.min(by, (vw - 2 * pad) / c.w, Math.max(0.4, (vh - room) / c.h));
       fx = f.x + f.w / 2;
       if (!s.frame) {   // no box yet: centre on the words, not the empty field
