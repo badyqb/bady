@@ -4,119 +4,104 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The life of a search bar</title>
-  <meta name="claude:search" content="An interactive presentation that tells the story of designing a search bar in ten steps. One live component in the centre of the screen morphs from a dashed wireframe into a polished, accessible search with suggestions, empty states and a phone view. Viewers click or use arrow keys to move between steps, and can type into the working demo. Calm light editorial look, like a design case study or a component walkthrough." />
-  <meta name="description" content="An interactive story about designing a search bar, one step at a time." />
+  <meta name="claude:search" content="An interactive talk about designing a search bar, told in about eighty short beats. One live search field sits on a white page while a camera zooms in and out and handwritten-style italic thoughts appear beside it. Press the arrow keys to move through the decisions: icons, corners, copy, results, typos, stakeholder requests, mobile and accessibility. A component story, design case study or narrated walkthrough." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#sbInput">Skip to the live component</a>
-
-  <!-- Top progress hairline (chrome) -->
-  <div class="chrome progress" aria-hidden="true"><span id="progressFill"></span></div>
-
-  <main class="stage" id="stage">
-    <!-- Caption: changes per step -->
-    <header class="caption" id="caption">
-      <p class="kicker"><span id="kickerNum">01</span><span class="kicker-sep" aria-hidden="true">—</span>The life of a search bar</p>
-      <h1 id="stepTitle">A box</h1>
-      <p class="caption-text" id="stepCaption"></p>
-    </header>
-
-    <!-- Canvas: ONE component that stays mounted and morphs between steps -->
-    <section class="canvas" aria-label="Live component demo">
+  <!-- The world: everything the camera moves. One component, never re-created. -->
+  <main class="stage" id="stage" aria-label="The life of a search bar">
+    <div class="world" id="world">
       <div class="device" id="device">
-        <div class="device-appbar" aria-hidden="true">
-          <span class="appbar-time">9:41</span>
-          <span class="appbar-title">Activity</span>
+        <div class="phone-bar" aria-hidden="true">
+          <span class="phone-time">9:41</span>
+          <span class="phone-title">Activity</span>
         </div>
 
         <div class="sb" id="sb">
-          <label class="sb-label" for="sbInput" id="sbLabel">Search transactions</label>
+          <a class="x-promo" href="#" tabindex="-1" aria-hidden="true"><span class="x-ad">Ad</span> 3% cashback on dining with the Infinite card →</a>
+          <label class="sb-label" for="q">Search transactions</label>
 
           <div class="sb-row">
-            <div class="sb-field">
-              <svg class="sb-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" />
-                <path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-              </svg>
-              <input
-                id="sbInput"
-                class="sb-input"
-                type="text"
-                autocomplete="off"
-                spellcheck="false"
-                role="combobox"
-                aria-autocomplete="list"
-                aria-expanded="false"
-                aria-controls="sbList"
-                placeholder="Search"
-              />
-              <button type="button" class="sb-clear" id="sbClear" aria-label="Clear search" tabindex="-1">
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-                  <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
+            <div class="sb-field" id="field">
+              <span class="sb-ico sb-ico-l" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <input id="q" class="sb-input" type="text" autocomplete="off" spellcheck="false"
+                     role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="list" />
+              <span class="caret" id="caret" aria-hidden="true"></span>
+              <button type="button" class="x-pill x-upgrade" tabindex="-1">7 years of history · Upgrade</button>
+              <button type="button" class="x-pill x-ai" tabindex="-1">✦ Ask AI</button>
+              <button type="button" class="x-pill x-filter-btn" tabindex="-1">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                Filters
+              </button>
+              <button type="button" class="sb-clear" id="clear" aria-label="Clear search" tabindex="-1">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               </button>
               <kbd class="sb-kbd" aria-hidden="true">/</kbd>
+              <span class="sb-ico sb-ico-r" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <button type="button" class="sb-btn" id="btn" tabindex="-1"><span id="btnText">Search</span></button>
             </div>
-            <button type="button" class="sb-cancel" id="sbCancel" tabindex="-1">Cancel</button>
+            <button type="button" class="sb-cancel" id="cancel" tabindex="-1">Cancel</button>
+
+            <div class="sb-pop" id="pop">
+              <p class="pop-head" id="popHead"></p>
+              <ul class="pop-list" id="list" role="listbox" aria-label="Suggestions"></ul>
+              <div class="pop-msg" id="popMsg"></div>
+            </div>
           </div>
 
-          <div class="sb-pop" id="sbPop">
-            <p class="sb-pop-head" id="sbPopHead">Recent</p>
-            <ul class="sb-list" id="sbList" role="listbox" aria-label="Suggestions"></ul>
-            <div class="sb-empty" id="sbEmpty">
-              <p class="sb-empty-title" id="sbEmptyTitle">No matches</p>
-              <p class="sb-empty-text">Try a merchant name, like “Grab”, or an amount.</p>
-            </div>
-            <p class="sb-pop-foot" aria-hidden="true">
-              <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-              <span><kbd>↵</kbd> select</span>
-              <span><kbd>esc</kbd> close</span>
-            </p>
+          <div class="x-filters" aria-hidden="true">
+            <span>Date</span><span>Amount</span><span>Category</span><span>Account</span><span>Status</span><span>Card</span><span>Currency</span><span>Tags</span><span>Merchant type</span>
           </div>
-
-          <p class="sr-only" id="sbStatus" role="status" aria-live="polite"></p>
+          <p class="x-legal" aria-hidden="true">Results may not include pending transactions. Search history is kept for 90 days. Terms and conditions apply.</p>
+          <p class="sr-only" id="status" role="status" aria-live="polite"></p>
         </div>
+
+        <div class="phone-kb" id="kb" aria-hidden="true"></div>
       </div>
-    </section>
+    </div>
   </main>
 
-  <!-- Screen-reader announcement of step changes -->
-  <p class="sr-only" id="stepAnnounce" aria-live="polite"></p>
+  <!-- The inner voice: thoughts placed next to the component -->
+  <div class="thoughts" aria-live="polite">
+    <p class="thought" data-at="above"></p>
+    <p class="thought" data-at="below"></p>
+    <p class="thought" data-at="center"></p>
+  </div>
 
-  <!-- Presenter notes (hidden by default, hotkey N) -->
+  <!-- Presenter notes (N) -->
   <aside class="chrome notes" id="notes" hidden aria-labelledby="notesLabel">
     <p class="notes-label" id="notesLabel">Speaker notes</p>
+    <p class="notes-moment" id="notesMoment"></p>
     <p class="notes-text" id="notesText"></p>
   </aside>
 
-  <!-- Bottom control bar -->
-  <nav class="chrome bar" aria-label="Presentation controls">
-    <button type="button" class="bar-btn" id="prevBtn" aria-label="Previous step (Left arrow)">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <!-- Controls: hidden until the pointer nears the bottom, or Tab reaches them -->
+  <nav class="chrome hud" id="hud" aria-label="Presentation controls">
+    <button type="button" class="hud-btn" id="prevBtn" aria-label="Previous beat (Left arrow)">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-
     <div class="chapters">
-      <button type="button" class="bar-btn bar-counter" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="chapterMenu">
-        <span id="counter">1 / 10</span>
-        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button type="button" class="hud-btn hud-counter" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">
+        <span id="counter">1 / 80</span>
       </button>
-      <ul class="chapter-menu" id="chapterMenu" role="menu" aria-label="Chapters" hidden></ul>
+      <ul class="menu" id="menu" role="menu" aria-label="Moments" hidden></ul>
     </div>
-
-    <button type="button" class="bar-btn" id="nextBtn" aria-label="Next step (Right arrow)">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button type="button" class="hud-btn" id="nextBtn" aria-label="Next beat (Right arrow)">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-
-    <span class="bar-divider" aria-hidden="true"></span>
-
-    <button type="button" class="bar-btn bar-toggle" id="notesBtn" aria-pressed="false" aria-label="Speaker notes (N)">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 6h14M5 11h14M5 16h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span class="bar-label">Notes</span>
+    <span class="hud-div" aria-hidden="true"></span>
+    <button type="button" class="hud-btn" id="notesBtn" aria-pressed="false" aria-label="Speaker notes (N)">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 6h14M5 11h14M5 16h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-    <button type="button" class="bar-btn bar-toggle" id="focusBtn" aria-pressed="false" aria-label="Focus mode, hides controls (F)">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="bar-label">Focus</span>
+    <button type="button" class="hud-btn" id="soundBtn" aria-pressed="false" aria-label="Typing sounds (S)">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="hud-btn" id="focusBtn" aria-pressed="false" aria-label="Focus mode, hides all controls (F)">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </nav>
 

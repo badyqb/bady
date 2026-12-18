@@ -1,111 +1,90 @@
 # AGENTS.md: The life of a search bar
 
-An interactive, single-page presentation. One live search bar stays mounted in
-the centre of the screen, and each step morphs it with CSS classes and
-attributes. There is no slide swapping, no framework, and no build step.
+An interactive talk about designing a search bar, told in about 80 short beats.
+One live component sits on a white page. A camera zooms around it, and italic
+"thoughts" (the narrator's inner voice) appear beside it. Each key press changes
+one small thing. There is no framework and no build step.
 
 ## Files
 
-| File         | What it holds |
-|--------------|---------------|
-| `index.html` | Markup: caption, the one component (`#sb`), the phone frame (`#device`), and the presenter chrome (bar, chapter menu, notes, toast). |
-| `styles.css` | Theme variables at the top (colors, type, spacing, radii, shadows, motion), then the stage, the component states, the chrome, responsive rules and reduced motion. |
-| `app.js`     | The `STEPS` array, demo data, hash routing, rendering, the live combobox behavior, and keyboard handling. |
+| File | What it holds |
+|------|---------------|
+| `index.html` | The world (`#world`), which the camera moves. Inside it: the phone frame (`#device`) and the one search bar (`#sb`), including every stakeholder extra. Outside it: the thoughts, the hidden controls, notes and toast. |
+| `styles.css` | Theme variables first. Then the camera, the device, the component states, the extras, the popover, the thoughts and the chrome. |
+| `app.js` | `MOMENTS` (chapters and speaker notes), `BEATS` (the talk), `INITIAL` (the bare component), demo data, and the engine: state folding, camera, thoughts, typing, routing and keys. |
 
 ## Run it
-
-Open `index.html` in a browser, or serve the folder:
 
 ```bash
 cd search-story && python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/#1`.
+Open `http://localhost:8000/#1`. Opening `index.html` directly works too.
 
-## How a step works
+## How the talk works
 
-`render(n)` in `app.js` does the following, in order:
+- **Beats fold.** A beat only says what changes. `stateAt(n)` replays beats
+  1 to n onto `INITIAL`. Because of that, any beat can be a deep link (`#45`),
+  and back/forward always land on the right state.
+- **Measure, then animate.** `render()` switches transitions off, applies the
+  new state, and measures where the box and thoughts will end up. It then
+  restores the old state, turns transitions back on and applies the new state,
+  so CSS animates the change. The camera and thoughts head straight for their
+  final positions.
+- **Thoughts.** A fresh thought clears the old ones. A `+` thought adds to the
+  current one, and older parts turn grey. They hug the box (or the phone), and
+  are clamped to stay on screen.
+- **Typing and replay** only perform when you move forward one beat. Jumping
+  around shows the end result instantly.
 
-1. It sets `#stage`'s class list to `stage` plus `state.classes`.
-2. It removes every attribute any step uses, then applies `state.attrs`.
-3. It resets the demo input to `state.value`, `state.placeholder` and `state.activeIndex`.
-4. It updates the caption, counter, progress bar, notes and chapter menu.
+## Write a beat
 
-Because the DOM never changes, CSS transitions animate the change from one step
-to the next.
+```js
+{ m: 3,                                   // moment (chapter) number
+  set: { radius: 'pill', placeholder: 'Search' },   // what changes (keys: see INITIAL)
+  zoom: { on: 'left', by: 3 },            // 'box' | 'left' | 'right'; by = scale
+  say: '+very round?',                    // 'fresh' | '+add' | '+\nadd on a new line'
+  at: 'above',                            // where a fresh thought goes: above | below | center
+  type: true,                             // type the new value letter by letter
+  shake: true,                            // shake when this beat arrives
+  replay: true }                          // replay the whole journey (uses REPLAY)
+```
 
-### Feature classes (in `styles.css`)
+Component keys in `set`: `frame`, `radius` (none/sm/md/pill), `icon`
+(none/left/right), `button` (text or null), `shadow` (none/soft/big/outline),
+`font` (sans/serif/mono/comic), `placeholder`, `value`, `label`, `pop`
+(null/results/recent/creepy/none/didyoumean/fuzzy/empty), `active`,
+`highlight`, `extras` (promo, upgrade, legal, filters, ai, filter-btn, ai-row),
+`device` (desktop/phone), `keyboard`, `cancel`, `focus`, `ring`, `kbd`,
+`clear`, `end`.
 
-| Class          | Effect |
-|----------------|--------|
-| *(none)*       | Dashed wireframe box, monospace text. |
-| `f-solid`      | Real input: solid border, white surface, sans text. |
-| `f-label`      | Visible label above the field. |
-| `f-shape`      | 56px height, radius, padding, soft shadow. |
-| `f-icon`       | Magnifier icon. |
-| `f-clear`      | Clear button, shown only when the field has text. |
-| `f-focus`      | Designed focus ring on real focus. |
-| `f-focus-demo` | Forces the ring to show, so a slide can demo it without stealing focus. |
-| `f-pop`        | Suggestions popover while typing. |
-| `f-highlight`  | Marked matches, plus an active row you move with the arrow keys. |
-| `f-states`     | Empty state when nothing matches. Without it, the popover just closes. |
-| `f-polish`     | `/` shortcut and hint, amounts, footer key hints, recent searches on an empty focus. |
-| `data-device="phone"` (attr) | Phone frame, app bar, Cancel button, simpler rows. |
+To add a moment, add an entry to `MOMENTS` and give its beats that `m`. If you
+insert beats, check `REPLAY`: it lists beat numbers.
 
-Runtime classes on `#sb` (`has-value`, `is-open`) come from typing, not from
-steps.
+To add a new visual state, add a key to `INITIAL`. Map it to a class or
+`data-*` attribute in `apply()`, then style it in `styles.css` with something
+like `.stage.has-thing .sb-field { … }`. Animate size, radius, color, shadow,
+opacity and transform. Avoid jumps such as `display`.
 
-## Add a step
+## Keys
 
-1. Add an object to `STEPS` in `app.js`, at the position you want:
+| Key | Action |
+|-----|--------|
+| → / Space / PageDown | Next beat |
+| ← / Shift+Space / PageUp | Previous beat |
+| Home / End | First / last beat |
+| N | Speaker notes for the current moment |
+| F | Focus mode: no controls at all, for recording |
+| S | Typing sounds on/off (off by default) |
+| / | Jump into the field, once the shortcut exists in the story |
 
-   ```js
-   {
-     id: "loading",                      // unique slug
-     title: "Waiting, gracefully",       // shown as h1 and in the chapter menu
-     caption: "One-line story for the audience.",
-     note: "Optional speaker script (press N).",
-     state: {
-       classes: ["f-solid", "f-label", "f-shape", "f-icon", "f-loading"],
-       attrs: { "data-tone": "busy" },   // optional
-       value: "pay",                     // optional starting text
-       placeholder: "Search",            // optional
-       activeIndex: 0,                   // optional highlighted row
-     },
-   },
-   ```
-
-2. If you introduced a new class or attribute, style it in `styles.css` under
-   the component section. Use selectors like `.stage.f-loading .sb-field { … }`.
-   Transition only properties that can animate, such as size, radius, color,
-   shadow, opacity and transform.
-3. Steps renumber automatically. The hash, counter and menu all come from the
-   array's length.
-
-To change the component itself (for example, a notification banner instead of a
-search bar), replace the `#sb` markup, its CSS section, the `TRANSACTIONS` demo
-data and `updateDemo()`. Routing, chrome and keyboard code don't need changes.
-
-## Keyboard
-
-| Key                         | Action |
-|-----------------------------|--------|
-| → / Space / PageDown        | Next step |
-| ← / Shift+Space / PageUp    | Previous step |
-| Home / End                  | First / last step |
-| N                           | Toggle speaker notes |
-| F                           | Toggle focus mode (hides all chrome) |
-| / (final step)              | Focus the search field |
-| Esc                         | Close the menu or notes. In the field: close the list, clear the text, then leave the field. |
-
-Navigation keys are ignored while focus is in an input, textarea, select,
-contenteditable element, the chapter menu, or anywhere inside the component.
-Space is also left alone when a button has focus, so the button gets pressed
-instead.
+The controls stay hidden until the pointer nears the bottom edge or Tab reaches
+them. Talk keys are ignored while focus is in an input, a menu, or anywhere
+inside the component. Esc in the field closes the list, then clears it, then
+hands the keyboard back to the talk.
 
 ## Rules to keep
 
-- Keep one mounted component. Don't swap slides or re-create `#sb`.
-- Keep theme values in the `:root` block.
-- Keep the `prefers-reduced-motion` block, and the 44px minimum for controls.
-- Icon-only buttons need an `aria-label`.
+- Keep one mounted component. Never re-create `#sb`. Change it with state only.
+- Keep the voice short, lowercase and honest: one idea per beat.
+- Keep `prefers-reduced-motion`, 44px controls, and labels on icon-only buttons.
